@@ -16,12 +16,15 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+
         val textView = view.findViewById<TextView>(R.id.text_view_message)
         textView?.text = args.message
 
         val button = view.findViewById<Button>(R.id.button_to_settings)
         button?.setOnClickListener {
-            findNavController().navigate(R.id.to_settings)
+
+            val action = DetailsFragmentDirections.actionDetailsFragmentToSettingsFragment()
+            findNavController().navigate(action)
         }
     }
 }
